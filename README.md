@@ -43,7 +43,15 @@ It demonstrates three core prompt-engineering & LLM reliability techniques end-t
 ```text
 ├── run.py                             # Root CLI & web server launcher (no install needed)
 ├── pyproject.toml                     # Package config (Python >= 3.10, zero runtime deps)
+├── render.yaml                        # One-click Render cloud web service config
+├── .devcontainer/devcontainer.json    # One-click GitHub Codespaces auto-launch config
 ├── .gitignore
+├── docs/                              # Zero-backend GitHub Pages web app (runs in-browser)
+│   ├── index.html
+│   ├── styles.css
+│   ├── engine.js
+│   ├── app.js
+│   └── data/
 ├── data/
 │   ├── handmade_ceramics_etsy.json    # 16 Etsy handmade stoneware mug reviews
 │   ├── artisan_skincare_shopify.json  # 12 Shopify botanical facial serum reviews
@@ -65,7 +73,15 @@ It demonstrates three core prompt-engineering & LLM reliability techniques end-t
 
 ---
 
-## How to Use
+## Run Directly Online (No Download Needed)
+
+- **GitHub Pages (Shareable Browser Link):** Once the repository is Public and GitHub Pages is enabled (`Settings → Pages → main /docs`), open **`https://ars-ayush.github.io/reviewlens/`**. It runs the full interactive dashboard (`docs/`) directly in any visitor's browser with zero setup or downloads.
+- **GitHub Codespaces (Full Python Backend & CLI):** Click **`<> Code → Codespaces → Create codespace on main`**. The `.devcontainer/devcontainer.json` config automatically starts `python3 run.py serve --host 0.0.0.0 --port 8765` and opens port `8765` in your browser.
+- **Render / Cloud Host:** Connect the repo to Render (uses `render.yaml` and `python3 run.py serve`, which reads `$PORT` automatically).
+
+---
+
+## How to Run Locally
 
 ### Prerequisites
 - **Python 3.10+** (standard library only; works completely offline out-of-the-box).
