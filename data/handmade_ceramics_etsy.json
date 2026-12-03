@@ -1,0 +1,123 @@
+{
+  "seller_context": {
+    "shop_name": "Sage & Kiln Studio",
+    "platform": "Etsy",
+    "product_name": "Handmade Speckled Stoneware Mug (10 oz)",
+    "category": "Handmade Ceramics",
+    "price_tier": "premium small-batch ($34)"
+  },
+  "reviews": [
+    {
+      "id": "etsy-01",
+      "rating": 5,
+      "author": "maya_k",
+      "created_at": "2026-10-12",
+      "text": "Gorgeous speckled glaze and sturdy clay walls! Packed carefully in plenty of honeycomb paper and arrived completely intact."
+    },
+    {
+      "id": "etsy-02",
+      "rating": 3,
+      "author": "jordan_p",
+      "created_at": "2026-10-15",
+      "text": "The stoneware mug looks beautiful, sadly the handle arrived chipped because it only had one thin sheet of bubble wrap. The seller replied within two hours and sent a free replacement right away!"
+    },
+    {
+      "id": "etsy-03",
+      "rating": 2,
+      "author": "tara_m",
+      "created_at": "2026-10-18",
+      "text": "Box was crushed on arrival and the rim cracked during transit. Also way smaller than the photos made it look—barely holds 9 oz when filled up."
+    },
+    {
+      "id": "etsy-04",
+      "rating": 4,
+      "author": "devon_r",
+      "created_at": "2026-10-20",
+      "text": "Solid craftsmanship and love the matte glaze, though the handle gets pretty hot in the microwave and $34 plus shipping is a little steep for one mug."
+    },
+    {
+      "id": "etsy-05",
+      "rating": 5,
+      "author": "nina_s",
+      "created_at": "2026-10-23",
+      "text": "Such a thoughtful handwritten thank you note inside! Fast shipping and exact match to the listing photos. Worth every penny for a gift."
+    },
+    {
+      "id": "etsy-06",
+      "rating": 3,
+      "author": "caleb_w",
+      "created_at": "2026-10-25",
+      "text": "Great finish and comfortable weight in the hand, but shipping took 13 days with zero tracking updates for the first week."
+    },
+    {
+      "id": "etsy-07",
+      "rating": 2,
+      "author": "elena_v",
+      "created_at": "2026-10-29",
+      "text": "Color is much duller beige than the bright cream pictures on the product page. Feels sturdy though, just not what I expected from the photo."
+    },
+    {
+      "id": "etsy-08",
+      "rating": 4,
+      "author": "sam_h",
+      "created_at": "2026-11-02",
+      "text": "Lovely texture and easy to clean, though the handle opening is a bit tight for larger fingers and there was no microwave care card included."
+    },
+    {
+      "id": "etsy-09",
+      "rating": 1,
+      "author": "greg_l",
+      "created_at": "2026-11-05",
+      "text": "Arrived completely shattered in a flimsy mailer with no corner padding. Messaged the seller twice and got ignored for four days."
+    },
+    {
+      "id": "etsy-10",
+      "rating": 5,
+      "author": "priya_n",
+      "created_at": "2026-11-08",
+      "text": "My new favorite morning coffee mug! Thick sturdy feel, pours cleanly without dripping, and the sage glaze looks even prettier in person."
+    },
+    {
+      "id": "etsy-11",
+      "rating": 4,
+      "author": "lucas_b",
+      "created_at": "2026-11-11",
+      "text": "Expensive for the size, yet the handmade quality is undeniably solid and it keeps coffee warm nicely."
+    },
+    {
+      "id": "etsy-12",
+      "rating": 3,
+      "author": "hana_t",
+      "created_at": "2026-11-14",
+      "text": "Oh fantastic, another 'gift ready' box that showed up dented on every corner. Mug inside survived untouched at least and looks cute."
+    },
+    {
+      "id": "etsy-13",
+      "rating": 5,
+      "author": "oliver_c",
+      "created_at": "2026-11-18",
+      "text": "Seller was super accommodating with a custom glaze request and shipped it fast. Feels durable and well made."
+    },
+    {
+      "id": "etsy-14",
+      "rating": 4,
+      "author": "rachel_g",
+      "created_at": "2026-11-21",
+      "text": "True to picture and great craftsmanship, only wish the listing clearly listed the exact ounces and height next to a standard mug."
+    },
+    {
+      "id": "etsy-15",
+      "rating": 2,
+      "author": "omar_a",
+      "created_at": "2026-11-24",
+      "text": "Bottom ring was rough and scratched my wooden coaster, plus packaging felt rushed with loose paper scraps."
+    },
+    {
+      "id": "etsy-16",
+      "rating": 5,
+      "author": "claire_d",
+      "created_at": "2026-11-28",
+      "text": "Packed securely in double wrap, fast delivery, and gorgeous artisan design. Already ordered a second one!"
+    }
+  ]
+}
