@@ -1,0 +1,95 @@
+{
+  "seller_context": {
+    "shop_name": "Dewdrop Apothecary",
+    "platform": "Shopify",
+    "product_name": "Botanical Calm Facial Serum (30ml)",
+    "category": "Small-Batch Skincare",
+    "price_tier": "boutique ($38 / 30ml)"
+  },
+  "reviews": [
+    {
+      "id": "skin-01",
+      "rating": 5,
+      "author": "ananya_r",
+      "created_at": "2026-10-05",
+      "text": "Absorbs fast without feeling greasy and gave my dry cheeks a healthy glow in a week! Love the minimalist glass bottle."
+    },
+    {
+      "id": "skin-02",
+      "rating": 2,
+      "author": "bree_l",
+      "created_at": "2026-10-09",
+      "text": "Oh fantastic, another 'leakproof' dropper bottle that leaked all over my linen pouch during transit. At least the botanical scent smells calm and fresh."
+    },
+    {
+      "id": "skin-03",
+      "rating": 3,
+      "author": "keiko_m",
+      "created_at": "2026-10-14",
+      "text": "Gentle moisturizing formula, though the lavender fragrance is overpowering and gave me a mild headache. Also $38 feels steep for a tiny 30ml bottle."
+    },
+    {
+      "id": "skin-04",
+      "rating": 4,
+      "author": "sara_j",
+      "created_at": "2026-10-19",
+      "text": "Arrived with a loose cap seal so a bit of oil spilled inside the mailer, but the shop owner responded kindly and refunded half immediately."
+    },
+    {
+      "id": "skin-05",
+      "rating": 5,
+      "author": "monica_p",
+      "created_at": "2026-10-22",
+      "text": "Smooth texture, calming aroma, and zero breakouts on sensitive skin. Worth every penny compared to department store serums!"
+    },
+    {
+      "id": "skin-06",
+      "rating": 2,
+      "author": "tessa_k",
+      "created_at": "2026-10-27",
+      "text": "The glass dropper clogs constantly with the thick oil and there are no clear usage instructions on the label."
+    },
+    {
+      "id": "skin-07",
+      "rating": 4,
+      "author": "helen_b",
+      "created_at": "2026-11-01",
+      "text": "Fast shipping and cute eco packaging with a handwritten card. Wish there was a larger refill pouch or 2-pack value option."
+    },
+    {
+      "id": "skin-08",
+      "rating": 1,
+      "author": "zoe_w",
+      "created_at": "2026-11-04",
+      "text": "Caused redness and breakouts after three nights. Product description claimed gentle for reactive skin, which was misleading for essential oil blends."
+    },
+    {
+      "id": "skin-09",
+      "rating": 5,
+      "author": "farah_s",
+      "created_at": "2026-11-10",
+      "text": "My skin feels noticeably soft every morning! Bottle was securely wrapped and arrived in 3 days."
+    },
+    {
+      "id": "skin-10",
+      "rating": 3,
+      "author": "danielle_c",
+      "created_at": "2026-11-15",
+      "text": "Nice natural glow and sturdy bottle, yet shipping fee was high and delivery took 10 days."
+    },
+    {
+      "id": "skin-11",
+      "rating": 4,
+      "author": "kim_y",
+      "created_at": "2026-11-19",
+      "text": "Color of the serum is darker amber than the pale gold listing photo, though it works well and feels nourishing."
+    },
+    {
+      "id": "skin-12",
+      "rating": 5,
+      "author": "nadia_t",
+      "created_at": "2026-11-24",
+      "text": "Seller answered my ingredient question quickly before I ordered. Formula absorbs cleanly and makes a lovely gift."
+    }
+  ]
+}
