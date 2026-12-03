@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -126,7 +127,10 @@ def _cmd_inspect_prompts(args: argparse.Namespace) -> int:
 
 
 def _cmd_serve(args: argparse.Namespace) -> int:
-    run_server(host=args.host, port=args.port)
+    env_port = os.environ.get("PORT")
+    port = args.port if args.port is not None else (int(env_port) if env_port else 8765)
+    host = args.host if args.host is not None else ("0.0.0.0" if env_port else "127.0.0.1")
+    run_server(host=host, port=port)
     return 0
 
 
@@ -166,8 +170,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_pr.set_defaults(func=_cmd_inspect_prompts)
 
     p_sv = sub.add_parser("serve", help="Launch the ReviewLens interactive web dashboard.")
-    p_sv.add_argument("--host", default="127.0.0.1")
-    p_sv.add_argument("--port", type=int, default=8765)
+    p_sv.add_argument("--host", default=None, help="Bind host (defaults to 0.0.0.0 if PORT env is set, else 127.0.0.1)")
+    p_sv.add_argument("--port", type=int, default=None, help="Bind port (defaults to $PORT or 8765)")
     p_sv.set_defaults(func=_cmd_serve)
 
     return parser
