@@ -497,6 +497,21 @@ class TestEndToEndPipelineAndWeb(unittest.TestCase):
         self.assertEqual(status, 400)
         self.assertIn("error", json.loads(body))
 
+    def test_github_pages_static_bundle(self) -> None:
+        import re
+
+        docs_dir = ROOT_DIR / "docs"
+        docs_html = (docs_dir / "index.html").read_text(encoding="utf-8")
+        docs_js = (docs_dir / "app.js").read_text(encoding="utf-8")
+        self.assertTrue((docs_dir / "engine.js").is_file())
+        self.assertTrue((docs_dir / "styles.css").is_file())
+        manifest = json.loads((docs_dir / "data" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(manifest["datasets"]), 3)
+        for ds in manifest["datasets"]:
+            self.assertTrue((docs_dir / "data" / ds["id"]).is_file())
+        for dom_id in re.findall(r'getElementById\("([^"]+)"\)', docs_js):
+            self.assertIn(f'id="{dom_id}"', docs_html, f"Missing DOM id='{dom_id}' in docs/index.html")
+
 
 if __name__ == "__main__":
     unittest.main()
