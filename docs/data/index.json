@@ -1,0 +1,37 @@
+{
+  "datasets": [
+    {
+      "id": "handmade_ceramics_etsy.json",
+      "format": "json",
+      "seller_context": {
+        "shop_name": "Sage & Kiln Studio",
+        "platform": "Etsy",
+        "product_name": "Handmade Speckled Stoneware Mug (10 oz)",
+        "category": "Handmade Ceramics",
+        "price_tier": "premium small-batch ($34)"
+      }
+    },
+    {
+      "id": "artisan_skincare_shopify.json",
+      "format": "json",
+      "seller_context": {
+        "shop_name": "Dewdrop Apothecary",
+        "platform": "Shopify",
+        "product_name": "Botanical Calm Facial Serum (30ml)",
+        "category": "Small-Batch Skincare",
+        "price_tier": "boutique ($38 / 30ml)"
+      }
+    },
+    {
+      "id": "boutique_linen_apparel.csv",
+      "format": "csv",
+      "seller_context": {
+        "shop_name": "Loom & Meadow",
+        "platform": "Shopify / Instagram Shop",
+        "product_name": "Boutique Linen Apparel",
+        "category": "Boutique Apparel",
+        "price_tier": "mid-range"
+      }
+    }
+  ]
+}
