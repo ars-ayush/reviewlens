@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reviewlens"
+version = "1.0.0"
+description = "Small-seller e-commerce product review analysis using classification prompts, strict structured output, and self-consistency aggregation."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+reviewlens = "reviewlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
