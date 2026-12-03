@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReviewLens — Seller Review Intelligence</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <span class="wordmark">ReviewLens</span>
+        <span class="divider-v" aria-hidden="true"></span>
+        <div class="dataset-switcher">
+          <select id="dataset-select" aria-label="Select seller dataset"></select>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <span id="status-indicator" class="status-text">Ready</span>
+        <button id="btn-toggle-studio" class="btn btn-ghost" type="button">
+          Edit Reviews &amp; Settings
+        </button>
+        <div class="export-menu">
+          <button id="btn-export-md" class="btn btn-ghost" type="button" disabled>Export Report</button>
+          <button id="btn-export-json" class="btn btn-ghost" type="button" disabled>JSON</button>
+        </div>
+        <button id="btn-run" class="btn btn-primary" type="button">Analyze</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="studio-drawer" class="drawer hidden" aria-label="Review input and model configuration">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <div>
+          <h2>Reviews &amp; Analysis Settings</h2>
+          <p class="muted">Paste reviews, import a CSV/JSON export, or adjust self-consistency parameters right in your browser.</p>
+        </div>
+        <button id="btn-close-drawer" class="btn btn-ghost btn-sm" type="button">Done</button>
+      </div>
+
+      <div class="drawer-grid">
+        <div class="drawer-col">
+          <div class="context-row">
+            <label class="field">
+              <span>Shop</span>
+              <input id="ctx-shop" type="text" value="Sage &amp; Kiln Studio" />
+            </label>
+            <label class="field">
+              <span>Platform</span>
+              <input id="ctx-platform" type="text" value="Etsy" />
+            </label>
+            <label class="field">
+              <span>Product</span>
+              <input id="ctx-product" type="text" value="Handmade Speckled Stoneware Mug (10 oz)" />
+            </label>
+          </div>
+
+          <label class="field">
+            <div class="field-top">
+              <span>Customer Reviews <small id="review-count-hint" class="muted"></small></span>
+              <label class="upload-link">
+                Import CSV / JSON
+                <input id="file-upload" type="file" accept=".csv,.json,.txt" hidden />
+              </label>
+            </div>
+            <textarea
+              id="reviews-input"
+              rows="7"
+              placeholder="Paste one review per line (optionally prefix with rating: 4| Great mug, slow shipping), CSV, or JSON..."
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="drawer-col settings-col">
+          <label class="field">
+            <span>Classification Engine</span>
+            <select id="cfg-provider">
+              <option value="browser">Built-in Aspect Ensemble (Runs 100% in Browser)</option>
+            </select>
+          </label>
+          <p id="provider-hint" class="provider-hint">Runs locally inside your browser with zero server or API keys. Use the Python CLI / Codespaces for Gemini, OpenAI, or Ollama.</p>
+
+          <div class="sliders-stack">
+            <label class="field">
+              <div class="field-top">
+                <span>Self-consistency passes</span>
+                <strong id="passes-val" class="mono">5</strong>
+              </div>
+              <input id="cfg-passes" type="range" min="1" max="9" step="1" value="5" />
+            </label>
+
+            <label class="field">
+              <div class="field-top">
+                <span>Temperature</span>
+                <strong id="temp-val" class="mono">0.7</strong>
+              </div>
+              <input id="cfg-temp" type="range" min="0" max="1.2" step="0.1" value="0.7" />
+            </label>
+
+            <label class="field">
+              <div class="field-top">
+                <span>Theme vote threshold</span>
+                <strong id="thresh-val" class="mono">0.50</strong>
+              </div>
+              <input id="cfg-thresh" type="range" min="0.3" max="0.9" step="0.05" value="0.5" />
+            </label>
+          </div>
+
+          <div class="drawer-actions">
+            <button id="btn-run-drawer" class="btn btn-primary" type="button">Run Analysis</button>
+            <button id="btn-compare" class="btn btn-secondary" type="button">Compare N=1 vs N=K</button>
+          </div>
+          <div id="error-box" class="error-banner hidden"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="hero-header">
+      <div class="hero-top">
+        <div>
+          <p id="hero-meta" class="eyebrow">Loading shop...</p>
+          <h1 id="hero-title">Product Review Analysis</h1>
+        </div>
+        <div class="metrics-strip" id="metrics-strip">
+          <div class="metric-item">
+            <span class="metric-label">Total Reviews</span>
+            <strong id="kpi-reviews" class="metric-value">—</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Avg Rating</span>
+            <strong id="kpi-rating" class="metric-value">—</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Consensus</span>
+            <strong id="kpi-confidence" class="metric-value">—</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Needs Review</span>
+            <strong id="kpi-flagged" class="metric-value">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <p id="exec-summary" class="hero-summary">
+        Analyzing customer feedback into consensus themes, per-theme sentiment, and practical improvements.
+      </p>
+
+      <div class="overall-strip" id="overall-strip">
+        <div class="overall-strip-head">
+          <span class="overall-title">Overall review sentiment (<span id="overall-total-label">0</span> total)</span>
+          <div id="overall-pills" class="overall-pills"></div>
+        </div>
+        <div id="overall-bar" class="overall-bar" title="Click a sentiment segment to inspect matching reviews"></div>
+      </div>
+    </section>
+
+    <div class="tabs-bar">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="overview" type="button">Themes &amp; Sentiment</button>
+        <button class="tab" data-tab="improvements" type="button">
+          Action Plan <span id="tab-imp-count" class="tab-count"></span>
+        </button>
+        <button class="tab" data-tab="consistency" type="button">
+          Reviews &amp; Passes <span id="tab-rev-count" class="tab-count"></span>
+        </button>
+      </nav>
+      <button id="btn-open-prompts" class="link-btn" type="button">View Prompts &amp; JSON Schema</button>
+    </div>
+
+    <section id="tab-overview" class="tab-pane active">
+      <div class="split-view">
+        <div class="card themes-card">
+          <div class="card-header">
+            <div>
+              <h2>Themes detected</h2>
+              <p class="muted">One review can mention multiple themes. Click a theme to read matching reviews.</p>
+            </div>
+            <div class="themes-controls">
+              <select id="theme-sort" class="compact-select" aria-label="Sort themes">
+                <option value="mentions">Most mentioned</option>
+                <option value="negative">Most negative</option>
+                <option value="positive">Most positive</option>
+                <option value="disagreement">Lowest agreement</option>
+              </select>
+            </div>
+          </div>
+          <div class="legend legend-row">
+            <span><i class="swatch pos"></i>Positive</span>
+            <span><i class="swatch mix"></i>Mixed</span>
+            <span><i class="swatch neu"></i>Neutral</span>
+            <span><i class="swatch neg"></i>Negative</span>
+          </div>
+          <div id="themes-table" class="theme-rows"></div>
+        </div>
+
+        <aside class="card quotes-card">
+          <div class="quotes-sticky-head">
+            <div class="card-header compact-header">
+              <div>
+                <h2 id="selected-theme-title">Customer voices</h2>
+                <p id="selected-theme-subtitle" class="muted">Select a theme to read supporting reviews.</p>
+              </div>
+            </div>
+            <div id="selected-theme-stats" class="theme-stat-line hidden"></div>
+            <div id="quote-controls" class="quote-controls hidden">
+              <div id="quote-sentiment-chips" class="chip-row"></div>
+              <input id="quote-search" type="search" placeholder="Search comments in this theme..." />
+            </div>
+          </div>
+          <div id="selected-theme-quotes" class="quotes-stream"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-improvements" class="tab-pane">
+      <div class="action-toolbar">
+        <div class="chip-row" id="effort-filter-chips">
+          <button class="chip active" data-effort="all" type="button">All priorities</button>
+          <button class="chip" data-effort="quick_win" type="button">Quick wins</button>
+          <button class="chip" data-effort="moderate" type="button">Moderate effort</button>
+        </div>
+        <div class="action-progress-wrap">
+          <span id="action-progress-text" class="muted">0 of 0 steps completed</span>
+          <div class="progress-track">
+            <div id="action-progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+      <div id="improvements-list" class="action-list"></div>
+    </section>
+
+    <section id="tab-consistency" class="tab-pane">
+      <div id="compare-panel" class="card compare-card hidden">
+        <div class="card-header">
+          <div>
+            <h2>Single-pass vs. Self-consistency comparison</h2>
+            <p id="compare-summary" class="muted"></p>
+          </div>
+          <button id="btn-dismiss-compare" class="btn btn-ghost btn-sm" type="button">Dismiss</button>
+        </div>
+        <div id="compare-diffs" class="compare-rows"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Review-by-review classification</h2>
+            <p id="sc-subtitle" class="muted">Consensus across independent passes; low-agreement reviews are highlighted.</p>
+          </div>
+          <div class="filter-bar">
+            <input id="review-search" type="search" placeholder="Search reviews..." />
+            <select id="review-theme-filter" aria-label="Filter by theme">
+              <option value="all">All themes</option>
+            </select>
+            <select id="review-filter" aria-label="Filter by sentiment">
+              <option value="all">All sentiments</option>
+              <option value="flagged">Needs review (low agreement)</option>
+              <option value="positive">Positive overall</option>
+              <option value="mixed">Mixed sentiment</option>
+              <option value="neutral">Neutral overall</option>
+              <option value="negative">Negative overall</option>
+            </select>
+            <button id="btn-compare-inline" class="btn btn-secondary btn-sm" type="button">Compare N=1 vs N=K</button>
+          </div>
+        </div>
+        <div id="reviews-inspector" class="review-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="prompts-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">Classification Prompts &amp; Structured Schema</h2>
+          <p id="prompt-version-badge" class="muted"></p>
+        </div>
+        <button id="btn-close-prompts" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-cols">
+          <div>
+            <h3>System Prompt &amp; Taxonomy</h3>
+            <pre id="prompt-system-box" class="code-panel"></pre>
+            <h3>Self-Consistency Variants</h3>
+            <ul id="prompt-variants-list" class="clean-list"></ul>
+          </div>
+          <div>
+            <h3>Enforced JSON Schema</h3>
+            <pre id="schema-json-box" class="code-panel"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
