@@ -1,0 +1,21 @@
+{
+  "name": "ReviewLens",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "forwardPorts": [
+    8765
+  ],
+  "portsAttributes": {
+    "8765": {
+      "label": "ReviewLens Dashboard",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postAttachCommand": "nohup python3 run.py serve --host 0.0.0.0 --port 8765 >/tmp/reviewlens.log 2>&1 &",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python"
+      ]
+    }
+  }
+}
